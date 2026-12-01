@@ -8,6 +8,10 @@ All notable changes to this project are documented below. This project adheres t
 
 - Off-before-sleep power rules no longer wait for the first LAN scan, avoiding spending their short suspend-time deadline before a command is sent.
 
+### Security
+
+- Update the transitive `cross-spawn` dependency to 7.1.2 to address a critical vulnerability reported by nox.
+
 ## [3.1.3] - 2026-11-27
 
 ### Fixed
