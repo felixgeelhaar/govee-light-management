@@ -40,7 +40,10 @@ export class LanFirstPowerClient {
     signal: AbortSignal,
   ): Promise<"lan" | "cloud"> {
     signal.throwIfAborted();
-    await this.waitForScan(signal);
+    // Startup/wake can wait for discovery while the machine is awake. An Off
+    // rule runs as suspend begins, so waiting for the first scan can consume
+    // its entire 1.5 s delivery window before sending anything.
+    if (isOn) await this.waitForScan(signal);
     signal.throwIfAborted();
     const sent = await this.lan
       .sendCommands(light.deviceId, [turnCommand(isOn)])

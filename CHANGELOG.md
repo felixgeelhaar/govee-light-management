@@ -4,6 +4,14 @@ All notable changes to this project are documented below. This project adheres t
 
 ## [Unreleased]
 
+### Fixed
+
+- Off-before-sleep power rules no longer wait for the first LAN scan, avoiding spending their short suspend-time deadline before a command is sent.
+
+### Security
+
+- Update transitive `cross-spawn` to 7.1.2, `ws` to 8.23.1, and `terser` to 5.51.4 to address dependency findings reported by nox.
+
 ## [3.1.3] - 2026-11-27
 
 ### Fixed

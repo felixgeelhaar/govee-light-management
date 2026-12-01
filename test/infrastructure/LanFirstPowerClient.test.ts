@@ -73,6 +73,21 @@ describe("LanFirstPowerClient", () => {
     expect(cloudSet).not.toHaveBeenCalled();
   });
 
+  it("does not wait for the first LAN scan before an off rule", async () => {
+    const { source, client } = setup({ sent: true, reply: status(0) });
+    Object.assign(source, { ready: vi.fn(() => new Promise<void>(() => {})) });
+    const controller = new AbortController();
+    const pending = client.setPower(desk, false, "key", controller.signal);
+    try {
+      await Promise.resolve();
+      expect(source.sendCommands).toHaveBeenCalledOnce();
+      expect(await pending).toBe("lan");
+    } finally {
+      controller.abort();
+      await pending.catch(() => {});
+    }
+  });
+
   it("uses the cloud when the light reports the old state", async () => {
     const { cloudSet, client } = setup({ sent: true, reply: status(1) });
     expect(await client.setPower(desk, false, "key", signal)).toBe("cloud");
