@@ -4,6 +4,10 @@ All notable changes to this project are documented below. This project adheres t
 
 ## [Unreleased]
 
+### Fixed
+
+- Off-before-sleep power rules no longer wait for the first LAN scan, avoiding spending their short suspend-time deadline before a command is sent.
+
 ## [3.1.3] - 2026-11-27
 
 ### Fixed
