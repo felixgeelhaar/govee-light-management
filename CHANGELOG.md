@@ -4,9 +4,12 @@ All notable changes to this project are documented below. This project adheres t
 
 ## [Unreleased]
 
+## [3.1.4] - 2026-12-03
+
 ### Fixed
 
-- Off-before-sleep power rules no longer wait for the first LAN scan, avoiding spending their short suspend-time deadline before a command is sent.
+- Sleep and shutdown automation now receives operating system events on macOS and Windows, with wake actions retrying while the network reconnects (#421).
+- Off-before-sleep power rules no longer wait for the first LAN scan, preserving their short suspend-time deadline (#432).
 
 ### Security
 
