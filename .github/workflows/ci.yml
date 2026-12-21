@@ -195,13 +195,13 @@ jobs:
         continue-on-error: true # nox:ignore IAC-018 -- npm audit is informational by design; nox is the blocking dependency gate (see CLAUDE.md Quality gates).
 
       - name: Run CodeQL Analysis
-        uses: github/codeql-action/init@819595899d1cfe1cc8699600736abce75d59edb3 # v4.39.6
+        uses: github/codeql-action/init@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
         with:
           languages: javascript
           config-file: ./.github/codeql-config.yml
 
       - name: Perform CodeQL Analysis
-        uses: github/codeql-action/analyze@819595899d1cfe1cc8699600736abce75d59edb3 # v4.39.6
+        uses: github/codeql-action/analyze@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
         with:
           category: "/language:javascript"
           upload: true
